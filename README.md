@@ -6,7 +6,6 @@
 - [Arborescence](#arborescence)
 - [Fonctionnement](#fonctionnement)
 - [Résulats](#résultats)
-- [Annexe](#annexe)
 
 ## Fichiers
  
@@ -75,6 +74,3 @@ Tandis que le fichier `analyse.py` au lieu d'imprimer une image va renvoyer les 
 Les résultats de nos segmentations vont pouvoir être visible dans le dossier `./Data` soit résultat dans le drive. Les segmentations peuvent être vues par zone, puis par periode, puis par date et methode de fusion selon les selection précédente.
 
 
-## Annexe
-
-Nous fournissons également un lien vers un drive contenant tous nos résultats : https://drive.google.com/drive/folders/1BiJPbj0a-tKORK4Eat4QXCAJAAk4_LlI?usp=sharing
