@@ -1,0 +1,334 @@
+%----------------------------------------------------------------------------------------------------------
+% 	The following Latex code is given as an example and not The example
+%	of using Latex to write report, memoir or thesis. 
+%
+%	Please visit the wikibook : https://fr.wikibooks.org/wiki/LaTeX
+% 
+%----------------------------------------------------------------------------------------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+% package
+%symbole math de l'American Mathematical Society (AMS)
+\usepackage{amsfonts,amssymb,amsmath,amsthm}
+%utiliser les regles de typographie francaise
+\usepackage[french]{babel}
+% accents 
+%\usepackage[applemac]{inputenc} %MAC encoding
+\usepackage[utf8]{inputenc} %UNIX encoding
+%\usepackage[ansinew]{inputenc} %WINDOWS encoding
+\usepackage{graphicx}
+
+%graphique
+\usepackage{color, graphicx, wrapfig, subcaption}
+
+%citation
+\usepackage{natbib}
+
+%reference hypertext
+\usepackage[pagebackref=false, hyperfootnotes=false]{hyperref}
+
+%pour les url
+\usepackage{url}
+\urlstyle{sf}
+
+%plusieur colonne dans tableau
+% \multicolumn{nomb_col}{alignement}{contenu}
+% \multirow{nomb_ligne}{largeur}{contenu}
+\usepackage{multirow, multicol}
+\usepackage{float}
+
+% layout
+\usepackage[left=2cm, right=2cm, top=2.5cm, bottom=2.5cm]{geometry}
+
+% les macros generales - exemples
+
+%layout
+\newcommand{\HRuleTop}{\noindent\rule{\linewidth}{.5pt}}
+\newcommand{\HRuleBottom}{\rule{\linewidth}{.5pt}}
+\newcommand{\ligne}{\rule[2mm]{.3\textwidth}{0,5mm}\\}
+\newcommand{\myskip}{\vspace{\parskip}}
+\newcommand{\blank}{ \clearpage{\pagestyle{empty}\cleardoublepage} }
+
+%sets
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\X}{\mathbb X}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathbb K}
+
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\barA}{\overline A}
+\newcommand{\barV}{\overline V}
+
+\newcommand{\bA}{\boldsymbol{A}}
+\newcommand{\bB}{\boldsymbol{B}}
+\newcommand{\bC}{\boldsymbol{C}}
+\newcommand{\bD}{\boldsymbol{D}}
+\newcommand{\bH}{\boldsymbol{H}}
+\newcommand{\bL}{\boldsymbol{L}}
+\newcommand{\bM}{\boldsymbol{M}}
+\newcommand{\bN}{\boldsymbol{N}}
+\newcommand{\bP}{\boldsymbol{P}}
+\newcommand{\bQ}{\boldsymbol{Q}}
+\newcommand{\bR}{\boldsymbol{R}}
+\newcommand{\bT}{\boldsymbol{T}}
+\newcommand{\bU}{\boldsymbol{U}}
+\newcommand{\bX}{\boldsymbol{X}}
+
+\newcommand{\bzero}{\boldsymbol{0}}
+\newcommand{\be}{\boldsymbol{e}}
+\newcommand{\bff}{\boldsymbol{f}}
+\newcommand{\bI}{\boldsymbol{I}}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\by}{\boldsymbol{y}}
+\newcommand{\bz}{\boldsymbol{z}}
+\newcommand{\bt}{\boldsymbol{t}}
+
+
+%text style
+\newcommand{\pkg}{\textbf}
+\newcommand{\sigle}{\textsc}
+\newcommand{\code}{\texttt}
+\newcommand{\soft}{\textsf}
+\newcommand{\expo}{\textsuperscript}
+
+%_____________ avec couleur _____________ 
+\newcommand{\cyan}[1]{{\color{cyan}#1}}
+\newcommand{\red}[1]{{\color{red}#1}}
+\newcommand{\blue}[1]{{\color{blue}#1}}
+
+
+
+%math operator
+\newcommand{\abs}[1]{\left\lvert#1\right\overt}
+\newcommand{\bigo}[1]{\mathcal O \hskip -0,2em \left(#1\right)}
+\DeclareMathOperator{\Ker}{Ker}
+\newcommand{\littleo}[1]{o\hskip -0,2em \left(#1\right)}
+\DeclareMathOperator{\mat}{mat}
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\vect}{vect}
+
+
+\title{Segmentation d'images satellitaires pour la détection des lacs en montagne}
+\author{BLAIN Hugo, BOULOUZ Lina, KOTOSZ Abigél, MARCHÉ Pablo  }
+
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+
+Les lacs de montagne sont des indicateurs clés de l'état des milieux alpins, intégrant les changements d'enneigement, de fonte des glaciers, de sécheresse etc. Ils revêtent une importance majeure tant pour les écosystèmes que pour les sociétés humaines. Leur surveillance continue est donc essentielle, à la fois pour la gestion de ces ressources et pour l'évaluation des effets du changement climatique. L'imagerie satellitaire optique combinée avec l'acquisition par radar représente un outil particulièrement adapté à cet objectif grâce à sa capacité de couverture spatiale étendue et à sa fréquence d'acquisition régulière.
+
+La segmentation automatique consiste à identifier et délimiter, à l'échelle du pixel, les zones correspondant aux lacs dans une image. En contexte montagneux, cette opération s'avère complexe : les ombres projetées par le relief, la présence variable de neige et de glace selon les saisons, ainsi que les réflexions lumineuses à la surface de l'eau peuvent compromettre la distinction entre les plans d'eau et les surfaces environnantes (affleurements rocheux, couvert végétal, manteau neigeux). Ces facteurs imposent le recours à des approches robustes, capables de s'adapter à la diversité des paysages et aux conditions d'observation changeantes.
+
+\section{Organisation}
+
+Dans notre approche, nous avons tout d’abord cherché à appliquer une méthode de segmentation aux données OASIS, en commençant par les zones 5 et 7.
+
+Par la suite, afin de faciliter l’accès aux données ainsi que leur analyse, nous avons mis en place une architecture de code globale. Cette structure a été conçue de façon à nous a permettre de l’adapter à plusieurs méthodes de segmentation au fur et à mesure de l’avancement de nos travaux.
+
+Cette architecture a ensuite été étendue pour prendre en compte d’autres types de données, qu’elles soient optiques ou satellitaires. Elle permet notamment d’utiliser les différentes fonctions développées afin d’appliquer nos techniques de segmentation sur des valeurs calculées à différentes échelles de temps (médianes ou moyennes annuelles, saisonnières, etc.), ainsi que sur des dates spécifiques.
+
+\section{Les méthodes de segmentation}\label{monlabel}
+
+\subsection{Otsu}
+La méthode Otsu est une recherche de seuil pour faire la distinction entre un objet et un fond. \citep{otsu1975threshold} Cette recherche va donc séparer les pixels en deux groupes avec un groupe de pixels clairs et un groupe de pixels sombres. Le seuil k permet de différencier un pixel sombre s'il est inférieur à ce seuil d'un pixel clair. La recherche du seuil k ce fait avec les calculs suivants :
+\newline\newline
+On va tout d'abord définir les éléments importants. On va noter L le nombre de niveau de gris. Ainsi l'ensemble $E = [1,2,...,L]$ représente les différents niveau de gris. $k \in E$, si $k=1$ on va avoir un pixel noir et pour $k=L$ on va obtenir un pixel blanc. 
+
+On note $p_i = \frac{n_i}{N}$ avec $n_i$ le nombre de pixels à la couleur grise i et $N$ le nombre de pixels de l'image. On définit les fonctions suivantes : $\mu(k) = \sum_{i=1}^k ip_i$ et donc $\mu_T = \mu(L)$, et $\omega(k) = \sum_{i=1}^k p_i$ 
+\newline\newline
+Pour trouver notre $k*$ qui sera donc notre seuil d'Otsu il suffit de maximiser la fonction suivante : $\sigma(k) = \frac{(\mu_T\omega(k) - \mu(k))^2}{\omega(k)(1-\omega(k))}$
+
+On cherche donc à avoir $\sigma(k*) = max_{k \in E} \space \sigma(k)$
+
+Ainsi le $k*$ est notre seuil d'Otsu (Otsu's Threshold) ce qui nous permet de différencier les pixels clairs des pixels sombres et dans notre cas de pouvoir détecter les lacs dans les montagnes.
+
+
+\subsection{Restricted Boltzmann Machine}
+
+Les approches d’apprentissage automatique permettent d’exploiter des informations plus complexes contenues dans l’image. Nous avons donc recours à une machine de Boltzmann restreinte (Restricted Boltzmann Machine, noté RBM dans la suite) de type Bernoulli pour la segmentation des lacs. En effet, étant déjà implémenté par la fonction \verb|BernoulliRBM()| de la bibliothèque scikit-learn \citep{scikit_learn}, elle est facile à appliquer sur nos données.
+\newline\newline
+L’apprentissage de la RBM consiste à ajuster les paramètres afin de maximiser la vraisemblance des données d’entrée. En pratique, cette optimisation est réalisée par une approximation de gradient connue sous le nom de \emph{Contrastive Divergence}.
+\newline\newline
+Dans notre application, l’image est tout d’abord normalisée et légèrement lissée par un filtre gaussien afin de réduire le bruit. Puis l'image est découpé en \emph{patches} carrés de taille fixe. La RBM est alors entraînée de manière non supervisée sur l’ensemble de ces patches, ce qui permet d’extraire des caractéristiques décrivant les structures locales de l’image.
+\newline\newline
+Les représentations obtenues sont ensuite utilisées comme variables d’entrée d’un classifieur supervisé, ici grâce à la fonction \verb|RegressionLogistic()|, qui doit prédire si un patch correspond majoritairement à un lac ou non. Les prédictions sont enfin reprojetées sur l’image afin d’obtenir une carte binaire de segmentation.
+
+\subsection{Chan Vese}
+La méthode de Chan Vese est une méthode de segmentation basée sur les contours actifs, qui vise à séparer une image en régions homogènes en minimisant une fonction d’énergie \citep{chan_vese}. Contrairement aux méthodes reposant sur le gradient, elle ne nécessite pas de contours marqués dans l’image.
+\newline\newline
+Dans ce projet, l’image est préalablement normalisée et filtrée afin de réduire le bruit. Un contour initial est ensuite défini, puis l’algorithme est appliqué de manière itérative afin de segmenter l’image en deux régions, correspondant aux zones d’eau et au fond.
+La méthode de Chan Vese fournit en sortie une segmentation binaire de l’image. Elle est utilisée comme méthode non supervisée et sert de référence pour comparer les performances des différentes approches de segmentation.
+\newline\newline
+Cette méthode ne fournissant pas des résultats satisfaisants, elle est resté implémenté dans notre programme mais nous avons décidé de ne pas l’exploiter.
+
+\subsection{Random Walker}
+La méthode Random Walker est une approche de segmentation basée sur un modèle probabiliste \citep{guiot2023insights}. Chaque pixel est assigné à une région en fonction de la probabilité qu’un “marqueur aléatoire” atteigne cette région avant les autres.
+\newline\newline
+Dans notre application, l’image est d’abord normalisée et filtrée pour réduire le bruit. Des marqueurs sont placés dans les zones sûres correspondant aux lacs et au fond, puis l’algorithme calcule la probabilité pour chaque pixel d’appartenir à l’une ou l’autre région.
+Le résultat est une carte binaire de segmentation, qui permet d’identifier les lacs. Cette méthode n'est pas supervisée et sert à comparer ses performances avec les autres approches utilisées dans le projet.
+\newline\newline
+De même que pour la méthode de Chan Vese, cette méthode de segmentation ne produit pas de résultats exploitables et nous avons préféré la laisser de côté.
+
+\section{Base de données}
+\subsection{Données radar}
+\subsubsection{Sentinel 1 : OASIS}
+Dans ce projet, la détection des lacs de montagne utilise l’indice OASIS, calculé à partir des images radar du satellite Sentinel-1. Les images radar ne sont pas affectées par la couverture nuageuse ni par les conditions d’ensoleillement, ce qui constitue un avantage important pour l’étude de zones de montagne.
+\newline\newline
+L’indice OASIS permet de mettre en évidence les surfaces d’eau, qui présentent une rétrodiffusion radar plus faible que les surfaces terrestres environnantes. Il facilite ainsi l’identification des lacs, y compris dans des contextes complexes tels que les terrains accidentés ou les zones glaciaires.
+\newline\newline
+Les données OASIS sont fournies sous forme de matrices spatiales couvrant la zone d’étude, centrée sur le secteur de la Bérarde. Elles sont disponibles à une fréquence de 6 à 12 jours, correspondant aux acquisitions satellitaires individuelles, ainsi que sous forme de moyennes mensuelles afin de limiter le bruit radar. La période d’étude s’étend de 2021 à 2024, permettant d’analyser l’évolution temporelle des lacs de montagne et d’étudier des événements hydrologiques marquants.
+
+\subsubsection{Sentinel 1 : STATS}
+Les données STATS correspondent à des moyennes mensuelles de l’indice OASIS, issues des différentes acquisitions Sentinel-1, calculées sur une zone d’étude définie. Elles permettent de réduire le bruit radar et de fournir une information synthétique sur l’évolution temporelle de l’indice, facilitant l’analyse des variations saisonnières et interannuelles des surfaces lacustres.
+\newline\newline
+Cependant la méthode de calcul par moyenne et le set de données ne fournissant pas les meilleurs résultats, nous avons décidé de ne pas l'utiliser et nous sommes concentrés sur d'autres données qui nous semblaient plus pertinentes à exploiter.
+
+\subsection{Données optiques}
+Afin d'améliorer l’exploitation des données optiques, nous avons ajouté un traitement de chaque pixels par la fonction suivante :
+$y=(\frac{x-125}{75})^{11}+100$ \newline
+Le but étant d'accentuer les pixels clairs montrant la présence d'un lac (proche de 255), de rendre plus proche du noir les pixels déjà sombres synonyme de zone sans aucun lac possible (proche de 0), et de garder rassemblé les pixels proche de la valeur 125 initialement.
+
+\subsubsection{Sentinel 2 : NDWI}
+En complément des données radar, ce projet utilise l’indice NDWI (Normalized Difference Water Index), calculé à partir des images optiques du satellite Sentinel-2. Le NDWI permet de renforcer le contraste entre les zones en eau et les surfaces terrestres environnantes, facilitant ainsi l’identification des lacs. Cependant, contrairement aux données radar, les images optiques sont sensibles à la couverture nuageuse, aux ombres projetées par le relief et aux variations d’éclairement, ce qui peut limiter leur utilisation en zone de montagne.
+\newline\newline
+Les données NDWI sont fournies sous forme de matrices spatiales couvrant la même zone d’étude que les données OASIS, centrée sur le secteur de la Bérarde. Elles sont disponibles à la fréquence des acquisitions Sentinel-2, sous réserve de conditions météorologiques favorables, et peuvent également être moyennées sur des périodes mensuelles afin de réduire la variabilité liée aux conditions d’observation. La période d’étude couvre les années 2021 à 2024, ce qui permet une analyse conjointe des données optiques et radar sur plusieurs années.
+
+\subsubsection{Sentinel 2 : True color}
+
+Les données True Color sont une représentation colorisée des données NDWI, principalement utilisée pour la visualisation et l’interprétation. Elles facilitent la distinction des zones en eau et la comparaison visuelle des résultats de segmentation, sans apporter d’information supplémentaire par rapport aux matrices NDWI utilisées pour les traitements numériques.
+\newline\newline
+Leur analyse n'était pas pertinente car ne fournissait qu'une difficulté supplémentaire dans le traitement et proposait des résultats bien inférieurs aux données NDWI, nous avons donc choisi de ne pas les exploiter.
+
+\subsection{Fusion de données}
+La dernière façon que nous avons implémentée est la fusion de données, elle nous a semblé particulièrement pertinente ici car elle nous permet de combiner les avantages des données radar (ici OASIS) et optiques (ici NDWI). En effet, les images optiques sont restreintes par la couverture nuageuse et les ombres projetées par les reliefs ou les nuages. De plus, les variations de teintes des lacs, influencées par leur turbidité et leur milieu. Là où les images radar de Sentinel-1 sont insensibles aux nuages, mais souffrent de distorsions radar en terrains accidentés, rendant difficile l’identification des surfaces d’eau.
+
+\subsection{Exploitation des données}
+Notre programme permet une exploitation de toutes les données (OASIS, STATS, NDWI, True color) avec plusieurs méthodes de segmentation (Otsu, RBM, Chan-vese, Random-walker), cela automatiquement sur toutes les périodes disponibles de différentes façons :
+\begin{itemize}
+  \item Journalière, il est possible d’exploiter les données de chaque date disponible de façons individuelles
+  \item Saisonnière, il est possible de fusionner les données en faisant un calcul de médiane sur toute une saison et en réalisant la segmentation sur la fusion
+  \item Annuelle, la fusion des données sur une période est cette fois pour une année entière avec un calcul de moyenne ou de médiane 
+  \item Totale, on récupère l'intégralité des données disponibles, on calcule soit la médiane, soit la moyenne et on réalise la segmentation
+\end{itemize}
+
+Afin de conserver les meilleurs résultats, nous avons décidé de ne sélectionner que les sets de données OASIS, NDWI et la fusion des deux avec les méthodes de segmentations Otsu et RBM. (Toutes les autres bases de données et segmentations sont codées et les résultats des segmentation peuvent être générés de façon automatique à partir de l’appel des fonctions dans le fichier \verb|main.py|).
+
+\section{Résultats de segmentation}
+\subsection{Analyse générale}
+\subsubsection{Analyse annuelle de la superficie}
+
+Ci-dessous, nous avons l'évolution des superficies totales des différents lacs détectés par les segmentations RBM et Otsu sur les périodes disponibles dans les bases de données NDWI et OASIS.
+La période pour les données est limitée à 2024 afin d'avoir une meilleure comparaison, même si les données OASIS remontent jusqu'en 2021, ce qui sera exploité ultérieurement.
+\newline\newline
+L'analyse montre que durant la période de fonte (mai-juin), les données radar OASIS surestiment la superficie des lacs en détectant la neige humide comme de l'eau en raison d'une forte réfraction, contrairement aux données optiques NDWI qui mesurent correctement le niveau d'eau mais sont limitées par la couverture nuageuse. Malgré ces biais, l'étude confirme le cycle saisonnier des lacs avec un maximum de superficie en juin-juillet et une décroissance en août avec la fin de la fonte et l'arrivée des fortes chaleurs.
+\begin{figure}
+    \centering
+    \includegraphics[height=24cm]{histo_multi.png}
+    \caption{Évolution des superficies selon les zones pour les données NDWI et OASIS avec Segmentation RBM et Otsu en 2024}
+\end{figure}
+
+\subsubsection{Analyse saisonnière}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=17cm,height=22cm]{resultats_saisonnier.png}
+    \caption{Résultats des segmentations selon les zones pour les données NDWI et OASIS avec Segmentation RBM et Otsu en 2024}
+\end{figure}
+On remarque que durant la période de la fonte des neiges, il devient très difficile de réaliser correctement la segmentation et des micro lacs se forment dû à la réflexion de la neige humide.
+\newline\newline
+Cette analyse saisonnière nous montre que les données OASIS sont beaucoup moins fiable durant les périodes de fontes de neiges voir inutilisable selon les zones, la ou les données optiques peuvent encore être exploitable. De plus les données optiques restes beaucoup plus justes et précises sur une saison.
+
+
+\subsection{Analyse par zone}
+\underline{Analyse zone 5}
+\newline
+Cette zone comprend le lac Chambon. Il présente seulement de légères distorsions, ce qui rend son analyse plutôt aisée. Comme on l’observe sur la Figure 2, la même forme du plan d’eau est globalement détectée, mais avec une qualité de segmentation plus ou moins propre variable selon la méthode et/ou la saison.
+\newline
+
+%\begin{figure}[H]
+%    \centering
+%    \includegraphics[height=15cm]{zone_5_sorties.png}
+%    \caption{Comparaison des résultats de segmentation sur la zone 5 entre Otsu et RBM}
+%\end{figure}
+
+
+\underline{Analyse zone 2}
+\newline
+Cette zone comprend le lac du Lauvitel ainsi qu’un petit lac dont les niveaux d’eau varient au cours du temps. Ces variations se retrouvent dans les résultats de segmentation : on observe une augmentation de la surface détectée et une extension des contours, avec des bords qui s’élargissent ou se rétractent selon les périodes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=17cm, height=9cm]{histogramme_superficies_zone2.png}
+    \caption{Evolution de la superficie des lacs entre 2021 et 2024 selon les méthodes}
+\end{figure}
+
+On peut, à travers ce graphique, détecter des périodes de fonte des neiges durant lesquelles la superficie des lacs augmente fortement, suivies d’épisodes où le niveau de l’eau diminue à nouveau. De plus, elle permet de mettre en avant des phénomènes métérologiques. En effet, cet exemple illustre clairement la période de sécheresse observée en 2022.
+\newline
+
+\underline{Analyse zone 8}
+\newline
+Les difficultés de cette zone résident dans la présence de neige humide tout au long de l'année, y compris en été, ainsi que dans l'existence de légères distorsions. 
+On peut étudier les résultats de segmentation sur l'année 2022, qui se caractérise par une grande sécheresse durant l'été. On observe en effet qu'à l'été 2022, la superficie des lacs présents dans cette zone a fortement diminué, traduisant un net recul de leur volume. \\
+En revanche, durant l'hiver 2022, les lacs apparaissent surestimés. Cette surestimation peut s'expliquer par la présence de neige humide, dont l'indice de rétrodiffusion est proche de celui de l'eau, ainsi que par l'utilisation d'un seuil de segmentation insuffisamment élevé, conduisant à classer une partie des zones enneigées comme de l'eau.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=10cm]{zone8_2022_otsu_summer_winter.png}
+    \caption{Comparaison des résultats de segmentation sur la zone 8 avec la méthode Otsu en été et en hiver}
+\end{figure}
+
+\subsection{Comparaison des méthodes}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=17cm,height=7cm]{comparaisons_otsu_rbm.png}
+    \caption{Comparaison des résultats de segmentation sur la zone 5 entre Otsu et RBM}
+\end{figure}
+
+
+\textbf{Otsu :} On observe de nombreux petits points/taches en plus du lac ainsi que des traits fins autour de celui si. Le masque obtenu est donc plus \og sale \fg{}, avec davantage de faux positifs.
+
+\textbf{RBM :} Le lac est correctement segmenté, tandis que le nombre de petites taches résiduelles est nettement réduit. Les bords sont moins fins. Le masque est ainsi plus propre, mais moins précis au niveaux des bords.
+
+\section{Conclusion}\label{conclusion}
+Ce projet vise à segmenter automatiquement des images satellitaires pour suivre l’évolution des lacs de montagne (Bérarde et Tignes), en utilisant des données radar (OASIS), optiques (NDWI) et leur fusion, avec principalement les méthodes Otsu et RBM à différentes échelles de temps.
+\\
+Les résultats mettent en évidence des tendances cohérentes : en 2022, la sécheresse estivale s’accompagne d’une forte diminution des superficies lacustres détectées, tandis que la fonte printanière (mai–juin) entraîne une augmentation des surfaces, parfois surestimée par le radar en présence de neige humide.
+\\
+L’analyse montre que la qualité de segmentation dépend fortement des conditions d’observation : le radar est robuste aux nuages mais sensible au relief et à la neige humide (risque de surestimation), alors que l’optique fournit des contours plus précis mais devient inutilisable sous forte couverture nuageuse.
+
+Un drive contenant nos résultats reste à votre disposition dans le fichier readme.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Bibiliography.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{agsm}  
+\clearpage
+\phantomsection %add a phantom section for the hyperreference linkg
+\addcontentsline{toc}{section}{Bibliographie} %add a chapter to the TOC
+\nocite{*} %add all references, even those not cited
+\bibliography{Ref}   %must have a file named Ref.bib
+
+\end{document}
